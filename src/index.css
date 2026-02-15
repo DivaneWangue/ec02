@@ -1,0 +1,659 @@
+:root {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #1f2937;
+  background-color: #f3f4f6;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* SkillHub layout */
+.skillhub-app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f3f4f6;
+}
+
+/* Header */
+.skillhub-header {
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.skillhub-header-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.skillhub-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: #1f2937;
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+.skillhub-logo-icon {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%);
+  color: #93c5fd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1rem;
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+}
+
+.skillhub-logo-text {
+  color: #1f2937;
+}
+
+.skillhub-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.skillhub-nav-link {
+  color: #1f2937;
+  text-decoration: none;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.skillhub-nav-link:hover {
+  color: #1e3a5f;
+}
+
+.skillhub-nav-link-active {
+  font-weight: 700;
+  color: #1e3a5f;
+}
+
+.skillhub-user {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.skillhub-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #1e3a5f;
+  color: #93c5fd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.skillhub-user-name {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: #1f2937;
+}
+
+/* Main */
+.skillhub-main {
+  flex: 1;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 1.5rem 1.5rem;
+}
+
+/* Welcome banner */
+.skillhub-welcome {
+  background: #1e3a5f;
+  color: #fff;
+  padding: 2rem 1.5rem;
+  border-radius: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.skillhub-welcome-title {
+  margin: 0 0 0.25rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.skillhub-welcome-slogan {
+  margin: 0;
+  font-size: 0.9375rem;
+  opacity: 0.95;
+}
+
+/* Content: filters + workshops */
+.skillhub-content {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+/* Filters sidebar */
+.skillhub-filters {
+  background: #fff;
+  border-radius: 0.5rem;
+  padding: 1.25rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.skillhub-filters-title {
+  margin: 0 0 1rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.skillhub-filter-group {
+  margin-bottom: 1rem;
+}
+
+.skillhub-filter-group:last-child {
+  margin-bottom: 0;
+}
+
+.skillhub-filter-header {
+  margin-bottom: 0.25rem;
+}
+
+.skillhub-filter-reset {
+  font-size: 0.8125rem;
+  color: #6b7280;
+  cursor: pointer;
+}
+
+.skillhub-filter-reset:hover {
+  color: #1e3a5f;
+}
+
+.skillhub-filter-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 0.375rem;
+}
+
+.skillhub-filter-input,
+.skillhub-filter-select {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.375rem;
+  background: #f9fafb;
+  color: #1f2937;
+}
+
+.skillhub-filter-input:focus,
+.skillhub-filter-select:focus {
+  outline: none;
+  border-color: #1e3a5f;
+  background: #fff;
+}
+
+/* Workshops section */
+.skillhub-workshops {
+  background: #fff;
+  border-radius: 0.5rem;
+  padding: 1.25rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.skillhub-workshops-title {
+  margin: 0 0 1rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.skillhub-workshops-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+/* Workshop card */
+.skillhub-workshop-card {
+  background: #fff;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+}
+
+.skillhub-workshop-card-header {
+  padding: 1rem 1.25rem;
+  position: relative;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.skillhub-workshop-card-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1f2937;
+  text-align: center;
+}
+
+.skillhub-workshop-card-badge {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.75rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  padding: 0.2rem 0.5rem;
+  border-radius: 9999px;
+  background: #4c1d95;
+  color: #fff;
+  text-transform: lowercase;
+}
+
+.skillhub-workshop-card-body {
+  padding: 1rem 1.25rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.skillhub-workshop-card-subtitle {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.skillhub-workshop-card-desc {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: #4b5563;
+  line-height: 1.45;
+}
+
+.skillhub-workshop-card-meta {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: #6b7280;
+}
+
+.skillhub-workshop-card-progress {
+  height: 4px;
+  background: #e5e7eb;
+  border-radius: 2px;
+  overflow: hidden;
+  margin: 0.25rem 0 0;
+}
+
+.skillhub-workshop-card-progress-bar {
+  height: 100%;
+  background: #1e3a5f;
+  border-radius: 2px;
+  transition: width 0.2s ease;
+}
+
+.skillhub-workshop-card-count {
+  margin: 0;
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.skillhub-workshop-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0.5rem 0 0;
+}
+
+.skillhub-workshop-card-tag {
+  font-size: 0.6875rem;
+  padding: 0.25rem 0.5rem;
+  background: #f3f4f6;
+  color: #4b5563;
+  border-radius: 0.25rem;
+}
+
+.skillhub-workshop-card-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #f3f4f6;
+}
+
+/* Buttons */
+.skillhub-btn {
+  flex: 1;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  transition: background 0.15s, color 0.15s;
+}
+
+.skillhub-btn-outline {
+  background: #fff;
+  color: #1f2937;
+  border: 1px solid #d1d5db;
+}
+
+.skillhub-btn-outline:hover {
+  background: #f9fafb;
+  border-color: #9ca3af;
+}
+
+.skillhub-btn-primary {
+  background: #1e3a5f;
+  color: #fff;
+}
+
+.skillhub-btn-primary:hover {
+  background: #16304d;
+}
+
+.skillhub-btn-enrolled {
+  background: #059669;
+  color: #fff;
+  cursor: default;
+}
+
+.skillhub-btn-icon {
+  font-size: 0.875rem;
+}
+
+@media (max-width: 900px) {
+  .skillhub-content {
+    grid-template-columns: 1fr;
+  }
+
+  .skillhub-workshops-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skillhub-nav {
+    display: none;
+  }
+}
+
+/* ---------- Mes Ateliers page ---------- */
+.skillhub-mesateliers-main {
+  padding-top: 1rem;
+}
+
+.skillhub-mesateliers-title {
+  margin: 0 0 1.5rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.skillhub-mesateliers-section {
+  margin-bottom: 2rem;
+}
+
+.skillhub-mesateliers-section-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.skillhub-mesateliers-hr {
+  border: none;
+  border-top: 1px solid #4c1d95;
+  margin: 0 0 1rem;
+}
+
+.skillhub-mesateliers-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.skillhub-mesateliers-cards .skillhub-workshop-card-progress-bar {
+  background: #f59e0b;
+}
+
+@media (max-width: 700px) {
+  .skillhub-mesateliers-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Workshop detail page ---------- */
+.skillhub-detail-main {
+  padding-top: 1rem;
+}
+
+.skillhub-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: #374151;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  margin-bottom: 1.25rem;
+}
+
+.skillhub-back-btn:hover {
+  background: #f9fafb;
+  border-color: #d1d5db;
+}
+
+.skillhub-back-icon {
+  font-size: 1rem;
+}
+
+.skillhub-detail-card {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  max-width: 900px;
+  background: #fff;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e5e7eb;
+  overflow: hidden;
+}
+
+.skillhub-detail-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.skillhub-detail-visual {
+  min-height: 180px;
+  flex: 1;
+}
+
+.skillhub-detail-card-title {
+  margin: 0;
+  padding: 1.25rem 1.5rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1e3a5f;
+  background: #fff;
+}
+
+.skillhub-detail-right {
+  padding: 1.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.skillhub-detail-heading {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.skillhub-detail-desc {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: #4b5563;
+  line-height: 1.5;
+}
+
+.skillhub-detail-hr {
+  border: none;
+  border-top: 1px solid #e5e7eb;
+  margin: 0.25rem 0 0;
+}
+
+.skillhub-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem 1.5rem;
+}
+
+.skillhub-detail-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.skillhub-detail-label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #374151;
+}
+
+.skillhub-detail-meta span:last-child {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: #1f2937;
+}
+
+.skillhub-detail-participants-title {
+  margin: 0;
+}
+
+.skillhub-detail-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.skillhub-detail-progress-bar {
+  flex: 1;
+  height: 8px;
+  background: #e5e7eb;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.skillhub-detail-progress-fill {
+  height: 100%;
+  background: #f59e0b;
+  border-radius: 4px;
+  transition: width 0.2s ease;
+}
+
+.skillhub-detail-count {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: #1f2937;
+  min-width: 2.5rem;
+}
+
+.skillhub-detail-tags {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: #4b5563;
+}
+
+.skillhub-detail-cta {
+  margin-top: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 0.375rem;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 200px;
+}
+
+.skillhub-detail-cta-primary {
+  background: #1e3a5f;
+  color: #fff;
+}
+
+.skillhub-detail-cta-primary:hover {
+  background: #16304d;
+}
+
+.skillhub-detail-cta-enrolled {
+  background: #1e3a5f;
+  color: #fff;
+  cursor: default;
+}
+
+.skillhub-detail-cta-icon {
+  font-size: 1.125rem;
+}
+
+@media (max-width: 700px) {
+  .skillhub-detail-card {
+    grid-template-columns: 1fr;
+  }
+
+  .skillhub-detail-visual {
+    min-height: 140px;
+  }
+}
